@@ -1,8 +1,10 @@
-# Instuctions
+# Instructions
 
-## Basic Instructions
+## Core Instructions
 
-I chose 4-character fixed-length mnemonics to simplify the assembler implementation.
+These instructions are implemented in the CPU hardware directly.
+
+Four-character fixed-length mnemonics are used to simplify the assembler implementation.
 
 The Flags column indicates how flags are affected by the operation:
 
@@ -72,7 +74,7 @@ The `HALT` instruction may also signal an externally accessible hardware line th
 
 ## Instructions Supported by Assembler
 
-In addition to the opcodes listed above that are directly supported by the CPU, the assembler will also support the following instructions. These can easily be implemented by stringing together several basic CPU opcodes.
+In addition to core instructions, several additional instructions will be supported by the assembler.  These can easily be implemented by stringing together several basic CPU opcodes.
 
 | Mnemonic | Description                              | Flags (ZCSV)   | Notes |
 | -------- | ---------------------------------------- | -------------- | ----- |

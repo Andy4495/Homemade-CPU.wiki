@@ -115,8 +115,6 @@ Bit 0 is unused.
 
 ## Opcode List
 
-Note that the opcode for `HALT` was intentionally chosen to be `0xFF`.
-
 Opcodes which are not listed are reserved for future use. Functionality of unlisted opcodes should not be assumed to work the same in future iterations of the CPU.
 
 ```text
@@ -224,6 +222,8 @@ E6      JUMP        REG     11  1 0011 0  ; This only works with the `JL` regist
 FC      NOOP        N/A     11  1 1110 0
 FF      HALT        N/A     11  1 1111 1
 ```
+
+Note that the opcode for `HALT` was intentionally chosen to be `0xFF`.
 
 ## History
 
