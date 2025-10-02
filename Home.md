@@ -1,1 +1,3 @@
-Welcome to the Homemade-CPU wiki!
+# Welcome to the Homemade-CPU Wiki
+
+Use the navigation bar on the right.
