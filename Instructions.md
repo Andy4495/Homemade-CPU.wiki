@@ -53,9 +53,13 @@ The Flags column indicates how flags are affected by the operation:
 | `JPSS`   | Jump if Sign flag is set                 | IMM           | `----`         |       |
 | `JPCS`   | Jump if Carry flag is set                | IMM           | `----`         |       |
 | `JPZS`   | Jump if Zero flag is set                 | IMM           | `----`         |       |
-| `JUMP`   | Unconditional jump                       | IMM, REG      | `----`         | Register mode only supports the `JL` register. |
+| `JUMP`   | Unconditional jump                       | IMM, REG      | `----`         | Only the `JL` register is supported in Register mode. |
 | `NOOP`   | No operation                             | N/A           | `----`         |       |
 | `HALT`   | Stop fetching new instructions           | N/A           | `----`         |       |
+
+### Notes on Specific Instructions
+
+#### `RRTC` and `RLTC`
 
 The "rotate through carry" instructions are included in order to simplify multi-byte shift operations. For example, if you wanted to divide a signed 16-bit value by 2, you could use the following:
 
@@ -68,13 +72,23 @@ The "rotate through carry" instructions are included in order to simplify multi-
     STOR A,(LSB)
 ```
 
-The bit operations (`BITx`, `SETx`, `CLRx`) are included at this level because they do not impact the flags. Simulating these operations with AND or OR would have the side effect of changing the flag bits.
+#### `BITC` and `BITS`
 
-The `HALT` instruction may also signal an externally accessible hardware line that the CPU is halted.
+The bit operations (`BITC` and `BITS`) are included at this level because they do not impact the flags. Simulating these operations with AND or OR would have the side effect of changing the flag bits.
 
-## Instructions Supported by Assembler
+However, an alternate implementation could have these instructions implemented as OR (set bit) or AND (clear bit) with the appropriate bit mask, but with flag changes inhibited. Instead of having 8 different opcodes (one for each bit) postion for each instruction, the instruction operand (second byte) would indicate the bit mask to use. This could even go as far as having the assembler implement the mnemonic `BITS 7` to `BITS #0b10000000`, so that the assembly code looks the same regardless of how it is implemented.
 
-In addition to core instructions, several additional instructions will be supported by the assembler.  These can easily be implemented by stringing together several basic CPU opcodes.
+#### `SETx` and `CLRx`
+
+The set and clear instructions for the flags (`SETx` and `CLRx`) are included in the core CPU instructions because it is cumbersome to perform this operation without any other side effects.
+
+#### `HALT`
+
+TBD: Should the `HALT` instruction set an externally accessible hardware line to signal that the CPU is halted?
+
+## Instructions Implemented by the Assembler
+
+In addition to core instructions listed above, several additional instructions will be supported by the assembler.  These can easily be implemented by stringing together several basic CPU opcodes.
 
 | Mnemonic | Description                              | Flags (ZCSV)   | Notes |
 | -------- | ---------------------------------------- | -------------- | ----- |
