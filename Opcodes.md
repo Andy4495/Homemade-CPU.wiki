@@ -2,25 +2,20 @@
 
 ## Opcode Format
 
-The CPU will use fixed-length 16-bit instructions. The MSB will be the opcode and the LSB the operand.
+The CPU will use fixed-length 16-bit instructions. The opcode is in the MSB and the operand is in the LSB.
 
-There are four groups of instructions:
+### Instruction Group (`gg ------`)
 
-- Data movement (ALU not required): `LOAD`, `STOR`, `PUSH`, `POPP`
-- Data manipulation: `ADDD`, `SUBB`, `COMP`, `ANDD`, `ORRR`, `NOTT`, `XORR`, `NAND`, `NORR`, `SHxx`, `Rxxx`
-- Bit operations: `BITS`, `BITC`, `SETx`, `CLRx`
-- Program control: `JUMP`, `JPxx`, `HALT`, `NOOP`
-
-### Instruction Group
-
-Bits 7 and 6 of the opcode indicate the instruction group:
+Bits 7 and 6 (`gg`) of the opcode indicate the instruction group:
 
 ```text
-00 - Data movement
-01 - Data manipulation
-10 - Bit operations
-11 - Program control
+00 - Data movement: (ALU not required): LOAD, STOR, PUSH, POPP
+01 - Data manipulation: ADDD, SUBB, COMP, ANDD, ORRR, NOTT, XORR, NAND, NORR, SHxx, Rxxx
+10 - Bit operations: BITS, BITC, SETx, CLRx
+11 - Program control: JUMP, JPxx, HALT, NOOP
 ```
+
+Bits 5 to 0 depend on the instruction group.
 
 #### Data Movement (`00 mmm rrr`)
 
@@ -39,7 +34,7 @@ Bits 5 to 3 (`mmm`) indicate the movement type:
 111 - POPP Register
 ```
 
-#### `rrr`
+##### `rrr`
 
 Bits 2 to 0 (`rrr`) depend on the addressing mode.
 
@@ -55,7 +50,7 @@ Bits 2 to 0 (`rrr`) depend on the addressing mode.
 110 - JL
 ```
 
-- For other addressing modes, the bits are unused.
+- For other addressing modes, the `rrr` bits are unused.
 
 #### Data manipulation (`01 m iiii x`)
 
