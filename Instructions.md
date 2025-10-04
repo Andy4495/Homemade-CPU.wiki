@@ -59,6 +59,12 @@ The Flags column indicates how flags are affected by the operation:
 
 ### Notes on Specific Instructions
 
+#### `ADDD` and `SUBB`
+
+The Carry bit is included in the sum or difference. Be sure to clear the Carry flag (`CLRC`) before executing `ADDD` or `SUBB` if you don't want it included in the calculation.
+
+In other words, `ADDD #dd` is implemented as `AC` = `AC` + `dd` + `C` and `SUBB #dd` is implemented as `AC` = `AC` - `dd` - `C`.
+
 #### `RRTC` and `RLTC`
 
 The "rotate through carry" instructions are included in order to simplify multi-byte shift operations. For example, if you wanted to divide a signed 16-bit value by 2, you could use the following:
