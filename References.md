@@ -13,7 +13,7 @@
 | Ciletti, Michael D. | *Modeling, Synthesis, and Rapid Prototyping with the Verilog HDL* | Prentice-Hall | 1st | 1999 | 0-13-977398-3 |
 | Tocci, Ronald J.; Widmer, Neal S.; Moss, Gregory L. | *Digital Systems: Principles and Applications* | Pearson Education | 10th | 2007 | 0-13-172579-3 |
 | Nelson, Victor P.; Nagle, H. Troy; Irwin, J. David; Carroll, Bill D. | *Digital Logic Ciruit Analysis and Design* | Prentice-Hall | 1st | 1995 | 0-13-463894-8 |
-| Brown, Stephen; Vranesic, Zvonko | *Fundamentals of Digital Logic with VHDL Design | McGraw-Hill | 2nd | 2005 | 0-07-246085-7 |
+| Brown, Stephen; Vranesic, Zvonko | *Fundamentals of Digital Logic with VHDL Design* | McGraw-Hill | 2nd | 2005 | 0-07-246085-7 |
 
 ## Online
 
