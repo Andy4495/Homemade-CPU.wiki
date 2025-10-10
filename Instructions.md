@@ -59,6 +59,10 @@ The Flags column indicates how flags are affected by the operation:
 
 ### Notes on Specific Instructions
 
+#### `LOAD` and `STOR`
+
+`LOAD` instructions load the operand into register `AC`. `STOR` instructions store the contents of register `AC` into the location specified by the operand (either a register or a memory location). This means that the `LOAD AC` and `STOR AC` instructions essentially act like no-ops, since they don't change the state of the CPU besides taking a clock cycle to execute.
+
 #### `ADDD` and `SUBB`
 
 The Carry bit is included in the sum or difference. Be sure to clear the Carry flag (`CLRC`) before executing `ADDD` or `SUBB` if you don't want it included in the calculation.
