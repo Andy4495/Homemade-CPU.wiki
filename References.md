@@ -21,11 +21,13 @@
 - [Gigatron][1] TTL Microcomputer
 - Ben Eater's "Building an 8-bit Breadboard Computer" [playlist][2]
 - [Download page][3] and [DOI link][4] for Carpinelli book listed above (released under CC-BY-NC-SA 4.0 license)
+- [Emulator][5] for the CPU
 
 [1]: https://gigatron.io
 [2]: https://www.youtube.com/watch?v=HyznrdDSSGM&list=PLowKtXNTBypGqImE405J2565dvjafglHU
 [3]: https://digitalcommons.njit.edu/oat/1/
 [4]: https://doi.org/10.60826/kr55-0k56
+[5]: https://github.com/Andy4495/emulator-8-bit
 
 ## History
 
