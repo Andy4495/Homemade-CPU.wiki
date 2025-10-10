@@ -139,7 +139,7 @@ Opcode  Mnemonic    Mode    00   mmm rrr
 2A      PUSH SH     REG     00   101 010
 2B      PUSH SL     REG     00   101 011
 2C      PUSH MH     REG     00   101 100
-2D      PUSH ML     REG     00   101 101
+2D      PUSH JH     REG     00   101 101
 2E      PUSH JL     REG     00   101 110
 30      PUSH #dd    IMM     00   110 000
 38      POPP AC     REG     00   111 000
@@ -159,17 +159,17 @@ Opcode  Mnemonic    Mode    01  m iiii x
 44      ADDD #dd    IMM     01  0 0010 0
 50      ANDD #dd    IMM     01  0 1000 0
 52      ORRR #dd    IMM     01  0 1001 0
-54      NOTT #dd    IMM     01  0 1010 0
-56      XORR #dd    IMM     01  0 1011 0
-58      NAND #dd    IMM     01  0 1100 0
-59      NORR #dd    IMM     01  0 1101 0
-60      SHRL        IND     01  1 0000 0
-62      SHLL        IND     01  1 0001 0
-64      SHRA        IND     01  1 0010 0
-68      ROTR        IND     01  1 0100 0
-6A      RRTC        IND     01  1 0101 0
-6C      ROTL        IND     01  1 0110 0
-6E      RLTC        IND     01  1 0111 0
+54      XORR #dd    IMM     01  0 1010 0
+56      NAND #dd    IMM     01  0 1011 0
+58      NORR #dd    IMM     01  0 1100 0
+60      NOTT        IND     01  1 0000 0
+70      SHRL        IND     01  1 1000 0
+72      SHLL        IND     01  1 1001 0
+74      SHRA        IND     01  1 1010 0
+78      ROTR        IND     01  1 1100 0
+7A      RRTC        IND     01  1 1101 0
+7C      ROTL        IND     01  1 1110 0
+7E      RLTC        IND     01  1 1111 0
 
 Bit Operation Instructions
                             Bit fields
@@ -204,16 +204,16 @@ Program Control Instructions
                             Bit fields
 Opcode  Mnemonic    Mode    11  u jjjj z
 ------  ---------   ----    ------------
-C0      JPVC        IMM     11  0 0000 0
-C2      JPSC        IMM     11  0 0001 0
-C4      JPCC        IMM     11  0 0010 0
-C6      JPZC        IMM     11  0 0011 0
-D0      JPVS        IMM     11  0 1000 0
-D2      JPSS        IMM     11  0 1001 0
-D4      JPCS        IMM     11  0 1010 0
-D6      JPZS        IMM     11  0 1011 0
-E0      JUMP        IMM     11  1 0000 0
-E6      JUMP        REG     11  1 0011 0  ; This only works with the `JL` register
+C0      JPVC #aa    IMM     11  0 0000 0
+C2      JPSC #aa    IMM     11  0 0001 0
+C4      JPCC #aa    IMM     11  0 0010 0
+C6      JPZC #aa    IMM     11  0 0011 0
+D0      JPVS #aa    IMM     11  0 1000 0
+D2      JPSS #aa    IMM     11  0 1001 0
+D4      JPCS #aa    IMM     11  0 1010 0
+D6      JPZS #aa    IMM     11  0 1011 0
+E0      JUMP #aa    IMM     11  1 0000 0
+E6      JUMP JL     REG     11  1 0011 0  ; This only works with the `JL` register
 FC      NOOP        N/A     11  1 1110 0
 FF      HALT        N/A     11  1 1111 1
 ```
@@ -225,3 +225,4 @@ Note that the opcode for `HALT` was intentionally chosen to be `0xFF`.
 | Date        | Changes  |
 | ----------- | -------- |
 | 02-Oct-2025 | Created  |
+| 09-Oct-2025 | Opcode cleanup. Some values changed. |

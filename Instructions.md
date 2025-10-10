@@ -22,12 +22,12 @@ The Flags column indicates how flags are affected by the operation:
 | `COMP`   | Subtract from `AC`, result discarded     | IMM           | `ZCSV`         |       |
 | `SUBB`   | Subtract from `AC`                       | IMM           | `ZCSV`         |       |
 | `ADDD`   | Add to `AC`                              | IMM           | `ZCSV`         |       |
-| `ANDD`   | Bitwise AND on `AC`                      | IMM           | `Z000`         |       |
-| `ORRR`   | Bitwise OR on `AC`                       | IMM           | `Z000`         |       |
-| `NOTT`   | Bitwise NOT on `AC`                      | IMM           | `Z000`         | 1's complement     |
-| `XORR`   | Bitwise XOR on `AC`                      | IMM           | `Z000`         |       |
-| `NAND`   | Bitwise NAND on `AC`                     | IMM           | `Z000`         |       |
-| `NORR`   | Bitwise NOR on `AC`                      | IMM           | `Z000`         |       |
+| `ANDD`   | Bitwise AND with `AC`                    | IMM           | `Z000`         |       |
+| `ORRR`   | Bitwise OR with `AC`                     | IMM           | `Z000`         |       |
+| `XORR`   | Bitwise XOR with `AC`                    | IMM           | `Z000`         |       |
+| `NAND`   | Bitwise NAND with `AC`                   | IMM           | `Z000`         |       |
+| `NORR`   | Bitwise NOR with `AC`                    | IMM           | `Z000`         |       |
+| `NOTT`   | Bitwise NOT on `AC`                      | IND           | `Z000`         | 1's complement     |
 | `SHRL`   | Shift right logical on `AC`              | IND           | `ZC00`         | Bit 0 is shifted into Carry flag; bit 7 is set to 0 |
 | `SHLL`   | Shift left logical on `AC`               | IND           | `ZC00`         | Bit 7 is shifted into Carry flag; bit 0 is set to 0 |
 | `SHRA`   | Shift right arithmetic on `AC`           | IND           | `ZCS0`         | Bit 7 is shifted into itself and bit 6; bit 0 is shifted into Carry flag |
@@ -126,3 +126,4 @@ Index mode instructions may be added later. These aren't strictly necessary, but
 | Date        | Changes  |
 | ----------- | -------- |
 | 02-Oct-2025 | Created  |
+| 09-Oct-2025 | Instruction cleanup |
