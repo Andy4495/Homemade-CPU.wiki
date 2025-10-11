@@ -2,13 +2,13 @@
 
 ## Supported Modes
 
-Not all instructions support all of these modes.
+See the [Instructions][1] wiki page to see which addressing modes are supported by each CPU instruction.
 
 | Mode      | Abbreviation | Description                                                           |
 | --------- | ------------ | --------------------------------------------------------------------- |
-| Register  | REG          | Operand is a CPU register selected by the instruction                 |
-| Immediate | IMM          | Operand is included in instruction itself; denoted with `#`           |
-| Direct    | DIR          | Instruction contains the address of operand; denoted with `(` and `)` |
+| Register  | REG          | Operand is a CPU register encoded in the opcode.                      |
+| Immediate | IMM          | Operand is a literal value included as second byte of the instruction; denoted with `#`   |
+| Direct    | DIR          | LSB of address of operand is the second byte of the instruction; denoted with `(` and `)` |
 | Indirect  | IND          | Operand is implicit in the instruction                                |
 | Bit       | BIT          | Manipulate a specific bit within a register                           |
 
@@ -21,3 +21,5 @@ Register Indirect and/or Indexed addressing modes may be supported at a future t
 | Date        | Changes  |
 | ----------- | -------- |
 | 02-Oct-2025 | Created  |
+
+[1]: https://github.com/Andy4495/Homemade-CPU/wiki/Instructions
