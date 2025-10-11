@@ -14,6 +14,7 @@
 | Nelson, Victor P.; Nagle, H. Troy; Irwin, J. David; Carroll, Bill D. | *Digital Logic Ciruit Analysis and Design* | Prentice-Hall | 1st | 1995 | 0-13-463894-8 |
 | Rafiquzzaman, Mohamed | *Microprocessors and Microcomputer-Based System Design* | CRC Press | 1st | 1990 | 0-8493-4275-9 |
 | Tanenbaum, Andrew S. | *Structured Computer Organization* | Pearson Education | 5th | 2006 | 0-13-148521- 0 |
+| Thomas, Donald E.; Moorby, Philip R. | *The Verilog Hardware Description Language* | Kluwer Academic Publishers | 4th | 1998 | 0-7928-8166-1 |
 | Tocci, Ronald J.; Widmer, Neal S.; Moss, Gregory L. | *Digital Systems: Principles and Applications* | Pearson Education | 10th | 2007 | 0-13-172579-3 |
 
 ## Online
