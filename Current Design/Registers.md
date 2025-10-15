@@ -17,9 +17,9 @@
 | `JL` | Jump Address LSB    | LSB of jump-to address; only used by the register mode version of `JUMP` |
 | `PC` | Program Counter     | This is a 16-bit value, indirectly accessible through jump instructions  |
 
-`SH` and `SL` are the MSB and LSB of the 16-bit `SP` register.
-`MH` and `ML` are the MSB and LSB of the 16-bit `MR` register.
-`JH` and `JL` are the MSB and LSB of the 16-bit `JR` register.
+`SH` and `SL` are the MSB and LSB of the 16-bit `SP` register.  
+`MH` and `ML` are the MSB and LSB of the 16-bit `MR` register.  
+`JH` and `JL` are the MSB and LSB of the 16-bit `JR` register.  
 
 ## Internal, Non-User-Accessible
 
