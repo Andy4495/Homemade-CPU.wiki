@@ -1,5 +1,6 @@
 - [Home][1]
 - Current Design
+  - [Changes From Version 1][12]
   - [Registers][8]
   - [Addressing Modes][9]
   - [Instructions][10]
@@ -23,3 +24,4 @@
 [9]: https://github.com/Andy4495/Homemade-CPU/wiki/Addressing-Modes
 [10]: https://github.com/Andy4495/Homemade-CPU/wiki/Instructions
 [11]: https://github.com/Andy4495/Homemade-CPU/wiki/Opcodes
+[12]: https://github.com/Andy4495/Homemade-CPU/wiki/Changes-From-Version-1
