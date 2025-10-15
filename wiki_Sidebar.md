@@ -15,10 +15,10 @@
 [1]: https://github.com/Andy4495/Homemade-CPU/wiki
 [2]: https://github.com/Andy4495/Homemade-CPU/wiki/Parts-List
 [3]: https://github.com/Andy4495/Homemade-CPU/wiki/References
-[4]: https://github.com/Andy4495/Homemade-CPU/wiki/Design-Version-1/Registers
-[5]: https://github.com/Andy4495/Homemade-CPU/wiki/Design-Version-1/Addressing-Modes
-[6]: https://github.com/Andy4495/Homemade-CPU/wiki/Design-Version-1/Instructions
-[7]: https://github.com/Andy4495/Homemade-CPU/wiki/Design-Version-1/Opcodes
+[4]: https://github.com/Andy4495/Homemade-CPU/wiki/Registers-v1
+[5]: https://github.com/Andy4495/Homemade-CPU/wiki/Addressing-Modes-v1
+[6]: https://github.com/Andy4495/Homemade-CPU/wiki/Instructions-v1
+[7]: https://github.com/Andy4495/Homemade-CPU/wiki/Opcodes-v1
 [8]: https://github.com/Andy4495/Homemade-CPU/wiki/Registers
 [9]: https://github.com/Andy4495/Homemade-CPU/wiki/Addressing-Modes
 [10]: https://github.com/Andy4495/Homemade-CPU/wiki/Instructions
