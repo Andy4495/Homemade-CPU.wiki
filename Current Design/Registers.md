@@ -7,7 +7,7 @@
 |      |                     |                                                                          |
 | -----| ------------------- | ------------------------------------------------------------------------ |
 | `AA` | Accumulator A       |                                                                          |
-| `AA` | Accumulator B       |                                                                          |
+| `AB` | Accumulator B       |                                                                          |
 | `FL` | Flags               | ZERO (`Z`), CARRY (`C`) , SIGN (`S`), OVERFLOW (`V`)                     |
 | `SH` | Stack Pointer MSB   |                                                                          |
 | `SL` | Stack Pointer LSB   |                                                                          |
