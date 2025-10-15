@@ -1,4 +1,4 @@
-# Instructions - Version 2
+# Instructions
 
 *This is Version 2 of the CPU design.*
 
