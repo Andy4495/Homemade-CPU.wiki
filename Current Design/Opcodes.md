@@ -92,40 +92,40 @@ Opcode  Mnemonic  0 ooo dddd
 
 Bit Addressing Mode
                   Bit fields
-Opcode  Mnemonic  10 iii bbb
+Opcode  Mnemonic  100 ii bbb
 ------  --------  ----------
-80      BCAA  0   10 000 000
-81      BCAA  1   10 000 001
-82      BCAA  2   10 000 010
-83      BCAA  3   10 000 011
-84      BCAA  4   10 000 100
-85      BCAA  5   10 000 101
-86      BCAA  6   10 000 110
-87      BCAA  7   10 000 111
-88      BSAA  0   10 001 000
-89      BSAA  1   10 001 001
-8A      BSAA  2   10 001 010
-8B      BSAA  3   10 001 011
-8C      BSAA  4   10 001 100
-8D      BSAA  5   10 001 101
-8E      BSAA  6   10 001 110
-8F      BSAA  7   10 001 111
-90      BCFL  0   10 010 000
-91      BCFL  1   10 010 001
-92      BCFL  2   10 010 010
-93      BCFL  3   10 010 011
-94      BCFL  4   10 010 100
-95      BCFL  5   10 010 101
-96      BCFL  6   10 010 110
-97      BCFL  7   10 010 111
-98      BSFL  0   10 011 000
-99      BSFL  1   10 011 001
-9A      BSFL  2   10 011 010
-9B      BSFL  3   10 011 011
-9C      BSFL  4   10 011 100
-9D      BSFL  5   10 011 101
-9E      BSFL  6   10 011 110
-9F      BSFL  7   10 011 111
+80      BCAA  0   100 00 000
+81      BCAA  1   100 00 001
+82      BCAA  2   100 00 010
+83      BCAA  3   100 00 011
+84      BCAA  4   100 00 100
+85      BCAA  5   100 00 101
+86      BCAA  6   100 00 110
+87      BCAA  7   100 00 111
+88      BSAA  0   100 01 000
+89      BSAA  1   100 01 001
+8A      BSAA  2   100 01 010
+8B      BSAA  3   100 01 011
+8C      BSAA  4   100 01 100
+8D      BSAA  5   100 01 101
+8E      BSAA  6   100 01 110
+8F      BSAA  7   100 01 111
+90      BCFL  0   100 10 000
+91      BCFL  1   100 10 001
+92      BCFL  2   100 10 010
+93      BCFL  3   100 10 011
+94      BCFL  4   100 10 100
+95      BCFL  5   100 10 101
+96      BCFL  6   100 10 110
+97      BCFL  7   100 10 111
+98      BSFL  0   100 11 000
+99      BSFL  1   100 11 001
+9A      BSFL  2   100 11 010
+9B      BSFL  3   100 11 011
+9C      BSFL  4   100 11 100
+9D      BSFL  5   100 11 101
+9E      BSFL  6   100 11 110
+9F      BSFL  7   100 11 111
 
 Constants Addressing Mode
                   Bit fields
