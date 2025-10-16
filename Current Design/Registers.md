@@ -8,7 +8,7 @@
 | -----| ------------------- | ------------------------------------------------------------------------ |
 | `AA` | Accumulator A       |                                                                          |
 | `AB` | Accumulator B       |                                                                          |
-| `FL` | Flags               | ZERO (`Z`), CARRY (`C`) , SIGN (`S`), OVERFLOW (`V`)                     |
+| `FL` | Flags               | SIGN (`S`), ZERO (`Z`), CARRY (`C`) , OVERFLOW (`V`)                     |
 | `SH` | Stack Pointer MSB   |                                                                          |
 | `SL` | Stack Pointer LSB   |                                                                          |
 | `MH` | Memory Pointer MSB  | MSB of memory location use by `LOAD` and `STOR` instructions             |

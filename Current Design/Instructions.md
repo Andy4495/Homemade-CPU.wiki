@@ -25,7 +25,7 @@ The Flags column indicates how flags are affected by the operation:
 | `LJLH`   | Immediate into `JL`, upper nibble        | IMM      | `----`         |       |
 | `LJHL`   | Immediate into `JH`, lower nibble        | IMM      | `----`         |       |
 | `LJHH`   | Immediate into `JH`, upper nibble        | IMM      | `----`         |       |
-| `LOAD`   | Memory or register into `AA`.            | IND, REG | `----`         |       |
+| `LOAD`   | Memory or register into `AA`             | IND, REG | `----`         |       |
 | `STOR`   | `AA` into memory or register             | IND, REG | `----`         |       |
 | `PUSH`   | Push register onto the stack             | REG      | `----`         |       |
 | `POPP`   | Pop stack into register                  | REG      | `----`         |       |
@@ -61,13 +61,13 @@ The Flags column indicates how flags are affected by the operation:
 | `LDBF`   | Load `AB` with $FF (2's complement -1)   | CON      | `----`         | Loads register with 8-bit value in single instruction |
 | `LDSF`   | Load `SP` with $FFFF                     | CON      | `----`         | Loads register with 16-bit value in single instruction |
 | `JPVC`   | Jump if Overflow flag is clear           | IMM      | `----`         |       |
-| `JPSC`   | Jump if Sign flag is clear               | IMM      | `----`         |       |
-| `JPCC`   | Jump if Carry flag is clear              | IMM      | `----`         |       |
-| `JPZC`   | Jump if Zero flag is clear               | IMM      | `----`         |       |
 | `JPVS`   | Jump if Overflow flag is set             | IMM      | `----`         |       |
-| `JPSS`   | Jump if Sign flag is set                 | IMM      | `----`         |       |
+| `JPCC`   | Jump if Carry flag is clear              | IMM      | `----`         |       |
 | `JPCS`   | Jump if Carry flag is set                | IMM      | `----`         |       |
+| `JPZC`   | Jump if Zero flag is clear               | IMM      | `----`         |       |
 | `JPZS`   | Jump if Zero flag is set                 | IMM      | `----`         |       |
+| `JPSC`   | Jump if Sign flag is clear               | IMM      | `----`         |       |
+| `JPSS`   | Jump if Sign flag is set                 | IMM      | `----`         |       |
 | `JUMP`   | Unconditional jump                       | IMM      | `----`         |       |
 | `NOOP`   | No operation                             | N/A      | `----`         |       |
 | `HALT`   | Stop fetching new instructions           | N/A      | `----`         |       |

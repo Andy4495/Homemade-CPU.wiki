@@ -110,22 +110,14 @@ Opcode  Mnemonic  100 ii bbb
 8D      BSAA  5   100 01 101
 8E      BSAA  6   100 01 110
 8F      BSAA  7   100 01 111
-90      BCFL  0   100 10 000
-91      BCFL  1   100 10 001
-92      BCFL  2   100 10 010
-93      BCFL  3   100 10 011
-94      BCFL  4   100 10 100
-95      BCFL  5   100 10 101
-96      BCFL  6   100 10 110
-97      BCFL  7   100 10 111
-98      BSFL  0   100 11 000
-99      BSFL  1   100 11 001
-9A      BSFL  2   100 11 010
-9B      BSFL  3   100 11 011
-9C      BSFL  4   100 11 100
-9D      BSFL  5   100 11 101
-9E      BSFL  6   100 11 110
-9F      BSFL  7   100 11 111
+94      BCFL  4   100 10 100    ; or BCFL V
+95      BCFL  5   100 10 101    ; or BCFL C
+96      BCFL  6   100 10 110    ; or BCFL Z
+97      BCFL  7   100 10 111    ; or BCFL S
+9C      BSFL  4   100 11 100    ; or BSFL V
+9D      BSFL  5   100 11 101    ; or BSFL C
+9E      BSFL  6   100 11 110    ; or BSFL Z
+9F      BSFL  7   100 11 111    ; or BSFL S
 
 Constants Addressing Mode
                   Bit fields
@@ -157,24 +149,24 @@ CA      STOR SL    11  001010
 CB      STOR SH    11  001011
 CC      STOR ML    11  001100
 CD      STOR MH    11  001101
-CE      STOR JH    11  001110
-CF      STOR JL    11  001111
+CE      STOR JL    11  001110
+CF      STOR JH    11  001111
 D0      PUSH AA    11  010000
 D1      PUSH AB    11  010001
 D2      PUSH SL    11  010010
 D3      PUSH SH    11  010011
 D4      PUSH ML    11  010100
 D5      PUSH MH    11  010101
-D6      PUSH JH    11  010110
-D7      PUSH JL    11  010111
+D6      PUSH JL    11  010110
+D7      PUSH JH    11  010111
 D8      POPP AA    11  011000
 D9      POPP AB    11  011001
 DA      POPP SL    11  011010
 DB      POPP SH    11  011011
 DC      POPP ML    11  011100
 DD      POPP MH    11  011101
-DE      POPP JH    11  011110
-DF      POPP JL    11  011111
+DE      POPP JL    11  011110
+DF      POPP JH    11  011111
 E0      COMP       11  100000
 E1      SUBB       11  100001
 E2      ADDD       11  100010
@@ -191,13 +183,13 @@ EC      SHRA       11  101100
 ED      SRLC       11  101101
 EE      SLLC       11  101110
 F0      JPVC       11  110000
-F1      JPSC       11  110001
+F1      JPVS       11  110001
 F2      JPCC       11  110010
-F3      JPZC       11  110011
-F4      JPVC       11  110100
-F5      JPSC       11  110101
-F6      JPCC       11  110110
-F7      JPZC       11  110111
+F3      JPCS       11  110011
+F4      JPZC       11  110100
+F5      JPZS       11  110101
+F6      JPSC       11  110110
+F7      JPSS       11  110111
 F8      INCA       11  111000
 F9      DECA       11  111001
 FA      INCB       11  111010
