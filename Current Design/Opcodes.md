@@ -30,7 +30,7 @@ Bits 4 to 3 specify the instruction type:
 ```text
 00 - BCAA bbb    ; Clear bit bbb in AA
 01 - BSAA bbb    ; Set bit bbb in AA
-10 - BCFL bbb    ; CLear bit bbb in FL
+10 - BCFL bbb    ; Clear bit bbb in FL
 11 - BSFL bbb    ; Set bit bbb in FL
 ```
 
@@ -153,16 +153,14 @@ CE      STOR JL    11  001110
 CF      STOR JH    11  001111
 D0      PUSH AA    11  010000
 D1      PUSH AB    11  010001
-D2      PUSH SL    11  010010
-D3      PUSH SH    11  010011
+D2      PUSH FL    11  010010
 D4      PUSH ML    11  010100
 D5      PUSH MH    11  010101
 D6      PUSH JL    11  010110
 D7      PUSH JH    11  010111
 D8      POPP AA    11  011000
 D9      POPP AB    11  011001
-DA      POPP SL    11  011010
-DB      POPP SH    11  011011
+DA      POPP FL    11  011010
 DC      POPP ML    11  011100
 DD      POPP MH    11  011101
 DE      POPP JL    11  011110
