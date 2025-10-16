@@ -81,14 +81,14 @@ Immediate Mode
                   Bit fields
 Opcode  Mnemonic  0 ooo dddd
 ------  --------  ----------
-0x      LDAL #dd  0 000 dddd
-1x      LDAH #dd  0 001 dddd
-2x      LDBL #dd  0 010 dddd
-3x      LDBH #dd  0 011 dddd
-4x      LJLL #dd  0 100 dddd
-5x      LJLH #dd  0 101 dddd
-6x      LJHL #dd  0 110 dddd
-7x      LJHH #dd  0 111 dddd
+0x      LDAL #d   0 000 dddd
+1x      LDAH #d   0 001 dddd
+2x      LDBL #d   0 010 dddd
+3x      LDBH #d   0 011 dddd
+4x      LJLL #d   0 100 dddd
+5x      LJLH #d   0 101 dddd
+6x      LJHL #d   0 110 dddd
+7x      LJHH #d   0 111 dddd
 
 Bit Addressing Mode
                   Bit fields
