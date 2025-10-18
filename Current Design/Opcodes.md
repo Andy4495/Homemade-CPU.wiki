@@ -4,32 +4,23 @@
 
 ## Opcode format
 
-### Addressing Mode - Bit 7
+### Bit Addressing Mode (`000 r v bbb`)
 
-Immediate addressing mode is indicated with bit 7 set to 1. Other addressing modes have bit 7 set to 0.
+Bit Addressing modes has bits 7 - 5 set to `000`. Bit 4 specifies the register (`AA` or `FL`). Bit 3 specifies the operation (set or clear). Bits 2 - 0 specify the bit position or flag.
 
-```text
-0 - Other addressing mode
-1 - Immediate addressing mode
-```
-
-#### Bit Addressing Mode (`000 r v bbb`)
-
-Bit Addressing modes has bits 7 - 5 set to `000`. Bits\ 4 (`r`) specifies the register (`AA` or `FL`). Bit 3 (`v`) specifies the operation (set or clear). Bits 2 - 0 specify the bit position or flag.
-
-#### Indirect Addressing Mode (`0010 iiii`)
+### Indirect Addressing Mode (`0010 iiii`)
 
 Indirect addressing mode has bits 7 - 4 set to `0010`. Bits 3 - 0 specify the individual instruction.
 
-#### Implicit Addressing Mode (`0011 iiii`)
+### Implicit Addressing Mode (`0011 iiii`)
 
 Implicit addressing mode has bit 7 - 4 set to `0011`. Bits 3 - 0 specify the individual instruction.
 
-#### Direct Addressing Mode (`01 iiiiii`)
+### Direct Addressing Mode (`01 iiiiii`)
 
 Direct addressing mode (plus the `NOOP` and `HALT` instructions) has bits 7 - 6 set to `01`. Bits 5 - 0 specify the individual instruction.
 
-#### Immediate Addressing Mode (`1 rrr dddd`)
+### Immediate Addressing Mode (`1 rrr dddd`)
 
 Immediate addressing mode has bit 7 set to `1`. Bits 6 - 4 specify the register and nibble. Bits 3 - 0 contain the immediate value to be loaded.
 
