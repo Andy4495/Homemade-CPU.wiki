@@ -25,50 +25,51 @@ The Flags column indicates how flags are affected by the operation:
 | `LJLH`   | Immediate into `JL`, upper nibble        | IMM      | `----`         |       |
 | `LJHL`   | Immediate into `JH`, lower nibble        | IMM      | `----`         |       |
 | `LJHH`   | Immediate into `JH`, upper nibble        | IMM      | `----`         |       |
-| `LOAD`   | Memory or register into `AA`             | IND, REG | `----`         |       |
-| `STOR`   | `AA` into memory or register             | IND, REG | `----`         |       |
-| `PUSH`   | Push register onto the stack             | REG      | `----`         |       |
-| `POPP`   | Pop stack into register                  | REG      | `----`         |       |
-| `COMP`   | `AB` - `AA`, result discarded            | IND      | `ZCSV`         |       |
-| `SUBB`   | `AA` <- `AA` - `AB`                      | IND      | `ZCSV`         |       |
-| `ADDD`   | `AA` <- `AA` + `AB`                      | IND      | `ZCSV`         |       |
-| `ANDD`   | `AA` <- `AA` & `AB`                      | IND      | `Z000`         |       |
-| `ORRR`   | `AA` <- `AA` \| `AB`                     | IND      | `Z000`         |       |
-| `XORR`   | `AA` <- `AA` ^ `AB`                      | IND      | `Z000`         |       |
-| `NAND`   | `AA` <- !(`AA` & `AB`)                   | IND      | `Z000`         |       |
-| `NORR`   | `AA` <- !(`AA` \| `AB`)                  | IND      | `Z000`         |       |
-| `NOTT`   | `AA` <- !(`AA`)                          | IND      | `Z000`         | 1's complement |
-| `NEGG`   | `AA` <- 0 - `AA`                         | IND      | `Z000`         | 2's complement |
-| `SHRL`   | Shift right logical on `AA`              | IND      | `ZC00`         | Bit 0 is shifted into `C`; bit 7 is set to 0 |
-| `SHLL`   | Shift left logical on `AA`               | IND      | `ZC00`         | Bit 7 is shifted into `C`; bit 0 is set to 0 |
-| `SHRA`   | Shift right arithmetic on `AA`           | IND      | `ZCS0`         | Bit 7 is shifted into itself and bit 6; bit 0 is shifted into `C` |
-| `SRLC`   | Shift `AA` right using Carry flag        | IND      | `ZCS0`         | `C` is shifted into bit 7, bit 0 shifted into `C` |
-| `SLLC`   | Shift `AA` left using Carry flag         | IND      | `ZCS0`         | `C` is shifted into bit 0, bit 7 shifted into `C` |
-| `INCA`   | `AA` <- `AA` + 1                         | IND      | `Z000`         | Not really needed; may be removed |
-| `DECA`   | `AA` <- `AA` - 1                         | IND      | `Z000`         | Not really needed; may be removed |
-| `INCB`   | `AB` <- `AB` + 1                         | IND      | `Z000`         | Not really needed; may be removed |
-| `DECB`   | `AB` <- `AB` - 1                         | IND      | `Z000`         | Useful for counting in a loop (e.g. `for` instruction) |
-| `INCM`   | `MR` <- `MR` + 1                         | IND      | `----`         |       |
+| `LOAD`   | Memory into `AA`                         | IND      | `----`         |       |
+| `STOR`   | `AA` into memory                         | IND      | `----`         |       |
+| `MOVE`   | Move register to/from `AA`               | DIR      | `----`         |       |
+| `PUSH`   | Push register onto the stack             | IMP      | `----`         |       |
+| `POPP`   | Pop stack into register                  | IMP      | `----`         |       |
+| `COMP`   | `AB` - `AA`, result discarded            | DIR      | `ZCSV`         |       |
+| `SUBB`   | `AA` <- `AA` - `AB`                      | DIR      | `ZCSV`         |       |
+| `ADDD`   | `AA` <- `AA` + `AB`                      | DIR      | `ZCSV`         |       |
+| `ANDD`   | `AA` <- `AA` & `AB`                      | DIR      | `Z000`         |       |
+| `ORRR`   | `AA` <- `AA` \| `AB`                     | DIR      | `Z000`         |       |
+| `XORR`   | `AA` <- `AA` ^ `AB`                      | DIR      | `Z000`         |       |
+| `NAND`   | `AA` <- !(`AA` & `AB`)                   | DIR      | `Z000`         |       |
+| `NORR`   | `AA` <- !(`AA` \| `AB`)                  | DIR      | `Z000`         |       |
+| `NOTT`   | `AA` <- !(`AA`)                          | DIR      | `Z000`         | 1's complement |
+| `NEGG`   | `AA` <- 0 - `AA`                         | DIR      | `Z000`         | 2's complement |
+| `SHRL`   | Shift right logical on `AA`              | DIR      | `ZC00`         | Bit 0 is shifted into `C`; bit 7 is set to 0 |
+| `SHLL`   | Shift left logical on `AA`               | DIR      | `ZC00`         | Bit 7 is shifted into `C`; bit 0 is set to 0 |
+| `SHRA`   | Shift right arithmetic on `AA`           | DIR      | `ZCS0`         | Bit 7 is shifted into itself and bit 6; bit 0 is shifted into `C` |
+| `SRLC`   | Shift `AA` right using Carry flag        | DIR      | `ZCS0`         | `C` is shifted into bit 7, bit 0 shifted into `C` |
+| `SLLC`   | Shift `AA` left using Carry flag         | DIR      | `ZCS0`         | `C` is shifted into bit 0, bit 7 shifted into `C` |
+| `INCA`   | `AA` <- `AA` + 1                         | DIR      | `Z000`         | Not really needed; may be removed |
+| `DECA`   | `AA` <- `AA` - 1                         | DIR      | `Z000`         | Not really needed; may be removed |
+| `INCB`   | `AB` <- `AB` + 1                         | DIR      | `Z000`         | Not really needed; may be removed |
+| `DECB`   | `AB` <- `AB` - 1                         | DIR      | `Z000`         | Useful for counting in a loop (e.g. `for` instruction) |
+| `INCM`   | `MR` <- `MR` + 1                         | DIR      | `----`         |       |
 | `BCAA`   | Clear a bit in `AA`                      | BIT      | `----`         |       |
 | `BSAA`   | Set a bit in `AA`                        | BIT      | `----`         |       |
 | `BCFL`   | Clear a bit in `FL`                      | BIT      | `Z\|C\|S\|V`   | Only 1 flag bit can be changed at a time |
 | `BSFL`   | Set a bit in `FL`                        | BIT      | `Z\|C\|S\|V`   | Only 1 flag bit can be changed at a time |
-| `LDA0`   | Load `AA` with $00                       | CON      | `----`         | Loads register with 8-bit value in single instruction |
-| `LDA1`   | Load `AA` with $01                       | CON      | `----`         | Loads register with 8-bit value in single instruction |
-| `LDAF`   | Load `AA` with $FF (2's complement -1)   | CON      | `----`         | Loads register with 8-bit value in single instruction |
-| `LDB0`   | Load `AB` with $00                       | CON      | `----`         | Loads register with 8-bit value in single instruction |
-| `LDB1`   | Load `AB` with $01                       | CON      | `----`         | Loads register with 8-bit value in single instruction |
-| `LDBF`   | Load `AB` with $FF (2's complement -1)   | CON      | `----`         | Loads register with 8-bit value in single instruction |
-| `LDSF`   | Load `SP` with $FFFF                     | CON      | `----`         | Loads register with 16-bit value in single instruction |
-| `JPVC`   | Jump if Overflow flag is clear           | IMM      | `----`         |       |
-| `JPVS`   | Jump if Overflow flag is set             | IMM      | `----`         |       |
-| `JPCC`   | Jump if Carry flag is clear              | IMM      | `----`         |       |
-| `JPCS`   | Jump if Carry flag is set                | IMM      | `----`         |       |
-| `JPZC`   | Jump if Zero flag is clear               | IMM      | `----`         |       |
-| `JPZS`   | Jump if Zero flag is set                 | IMM      | `----`         |       |
-| `JPSC`   | Jump if Sign flag is clear               | IMM      | `----`         |       |
-| `JPSS`   | Jump if Sign flag is set                 | IMM      | `----`         |       |
-| `JUMP`   | Unconditional jump                       | IMM      | `----`         |       |
+| `LDA0`   | Load `AA` with $00                       | DIR      | `----`         | Loads register with 8-bit value in single instruction |
+| `LDA1`   | Load `AA` with $01                       | DIR      | `----`         | Loads register with 8-bit value in single instruction |
+| `LDAF`   | Load `AA` with $FF (2's complement -1)   | DIR      | `----`         | Loads register with 8-bit value in single instruction |
+| `LDB0`   | Load `AB` with $00                       | DIR      | `----`         | Loads register with 8-bit value in single instruction |
+| `LDB1`   | Load `AB` with $01                       | DIR      | `----`         | Loads register with 8-bit value in single instruction |
+| `LDBF`   | Load `AB` with $FF (2's complement -1)   | DIR      | `----`         | Loads register with 8-bit value in single instruction |
+| `LDSF`   | Load `SP` with $FFFF                     | DIR      | `----`         | Loads register with 16-bit value in single instruction |
+| `JPVC`   | Jump if Overflow flag is clear           | IND      | `----`         | If true, jump to address in `JR` |
+| `JPVS`   | Jump if Overflow flag is set             | IND      | `----`         | If true, jump to address in `JR` |
+| `JPCC`   | Jump if Carry flag is clear              | IND      | `----`         | If true, jump to address in `JR` |
+| `JPCS`   | Jump if Carry flag is set                | IND      | `----`         | If true, jump to address in `JR` |
+| `JPZC`   | Jump if Zero flag is clear               | IND      | `----`         | If true, jump to address in `JR` |
+| `JPZS`   | Jump if Zero flag is set                 | IND      | `----`         | If true, jump to address in `JR` |
+| `JPSC`   | Jump if Sign flag is clear               | IND      | `----`         | If true, jump to address in `JR` |
+| `JPSS`   | Jump if Sign flag is set                 | IND      | `----`         | If true, jump to address in `JR` |
+| `JUMP`   | Unconditional jump                       | IND      | `----`         | Jump to address in `JR`          |
 | `NOOP`   | No operation                             | N/A      | `----`         |       |
 | `HALT`   | Stop fetching new instructions           | N/A      | `----`         |       |
 
@@ -76,7 +77,11 @@ The Flags column indicates how flags are affected by the operation:
 
 #### `LOAD` and `STOR`
 
-`LOAD` instructions load the operand into register `AA`. `STOR` instructions store the contents of register `AA` into the location specified by the operand.
+`LOAD` loads the contents of memory location pointed to by `MR` into `AA`. `STOR` stores the contents of register `AA` into the location pointed to by `MR`.
+
+#### `MOVE`
+
+`MOVE` moves values between `AA` and another register. For example, `MOVE AA->BA` or `MOVE JL->AA`. Register `AA` must be one of the operands of the `MOVE` instruction.
 
 #### `ADDD` and `SUBB`
 
@@ -146,3 +151,4 @@ Index mode instructions may be added later. They aren't strictly necessary, but 
 | Date        | Changes                    |
 | ----------- | -------------------------- |
 | 14-Oct-2025 | Created - Design Version 2 |
+| 18-Oct-2025 | Optimizing the instruction set |

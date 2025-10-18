@@ -4,39 +4,42 @@
 
 ## Opcode format
 
-### Immediate Addressing Mode (`0 ooo dddd`)
+### Addressing Mode - Bit 7
+
+Immediate addressing mdoe is indicated with bit 7 set to 1. Other addressing modes have bit 7 set to 0.
 
 Bit 7 will indicate if this instruction uses immediate addressing mode.
 
 ```text
-0 - Immediate addressing mode
-1 - Other addressing mode
+0 - Other addressing mode
+1 - Immediate addressing mode
 ```
 
-#### `ooo` and `dddd`
+#### Bit Addressing Mode (`000 r v bbb`)
 
-For immediate mode opcodes, bits 6 to 4 specify the instruction, and bits 3 - 0 are the 4-bit immediate value.
+Bit Addressing modes has bits 7 - 5 set to `000`. Bits 4 - 0 specify the register and operation.
 
-### Bit and Constants Addressing Modes (`10 ------`)
+##### Bit 4 `r`
 
-Bit addressing mode and constants instructions will have bits 7 to 5 set to `100`.
-
-#### Bit Addressing Mode (`100 ii bbb`)
-
-##### `iii`
-
-Bits 4 to 3 specify the instruction type:
+Bit 4 indicates the register:
 
 ```text
-00 - BCAA bbb    ; Clear bit bbb in AA
-01 - BSAA bbb    ; Set bit bbb in AA
-10 - BCFL bbb    ; Clear bit bbb in FL
-11 - BSFL bbb    ; Set bit bbb in FL
+0 - AA
+1 - FL
 ```
 
-##### `bbb`
+#### Bit 3 `v`
 
-Bits 2 to 0 specify the bit position:
+Bit 3 indicates whether to set or clear the bit:
+
+```text
+0 - Clear bit
+1 - Set bit
+```
+
+#### Bits 2 - 0 `bbb`
+
+Bits 2 - 0 indicate the specific bit position:
 
 ```text
 000 - Bit 0
@@ -49,28 +52,21 @@ Bits 2 to 0 specify the bit position:
 111 - Bit 7 - S Flag
 ```
 
-#### Constants Addressing Mode (`101 iiiii`)
+#### Indirect Addressing Mode (`0010 iiii`)
 
-Constant addressing mode has bits 7 to 5 set to `101`. The remaining bits specify the instruction.
+Indirect addressing mode has bits 7 - 4 set to `0010`. Bits 3 - 0 specify the individual instruction.
 
-### Indirect Addressing Mode (`11 iiiiii`)
+#### Implicit Addressing Mode (`0011 iiii`)
 
-Bits 7 and 6 set to `11` specify indirect addressing mode. The registers used are implicit in the instruction, as follows:
+Implicit addressing mode has bit 7 - 4 set to `0011`. Bits 3 - 0 specify the individual instruction.
 
-- Two operand ALU instructions (`COMP`, `SUBB`, `ADDD`, `ANDD`, `ORRR`, `XORR`) use registers `AA` and `AB`
-- Single operand ALU instructions (`NOTT`, `NEGG`, shift) use register `AA`
-- For `LOAD` instructions, `AA` is the destination
-- For `STOR` instructions, `AA` is the source
-- `JR` is the jump-to location for all conditional and unconditional jumps
-- `INCM` increments the 16-bit `MR` register
-- `INCA` increments `AA` (`AA` += 1); updates `Z` flag, other flags cleared
-- `DECA` decrements `AA` (`AA` -= 1); updates `Z` flag, other flags cleared
-- `INCB` increments `AB` ; updates `Z` flag, other flags cleared
-- `DECB` decrements `AB` ; updates `Z` flag, other flags cleared
+#### Direct Addressing Mode (`01 iiiiii`)
 
-#### `iiiiii`
+Direct addressing mode (plus the `NOOP` and `HALT` instructions) has bits 7 - 6 set to `01`. Bits 5 - 0 specify the individual instruction.
 
-Bits 5 to 0 specify the instruction.
+#### Immediate Addressing Mode (`1 rrr dddd`)
+
+Immediate addressing mode has bit 7 set to `1`. Bits 6 - 4 specify the register and nibble. Bits 3 - 0 contain the immediate value to be loaded.
 
 ## Opcode List
 
@@ -79,123 +75,123 @@ Opcodes which are not listed are reserved for future use. Functionality of unlis
 ```text
 Immediate Mode
                   Bit fields
-Opcode  Mnemonic  0 ooo dddd
+Opcode  Mnemonic  1 ooo dddd
 ------  --------  ----------
-0x      LDAL #d   0 000 dddd
-1x      LDAH #d   0 001 dddd
-2x      LDBL #d   0 010 dddd
-3x      LDBH #d   0 011 dddd
-4x      LJLL #d   0 100 dddd
-5x      LJLH #d   0 101 dddd
-6x      LJHL #d   0 110 dddd
-7x      LJHH #d   0 111 dddd
+8x      LDAL #d   1 000 dddd
+9x      LDAH #d   1 001 dddd
+Ax      LDBL #d   1 010 dddd
+Bx      LDBH #d   1 011 dddd
+Cx      LJLL #d   1 100 dddd
+Dx      LJLH #d   1 101 dddd
+Ex      LJHL #d   1 110 dddd
+Fx      LJHH #d   1 111 dddd
 
 Bit Addressing Mode
                   Bit fields
-Opcode  Mnemonic  100 ii bbb
+Opcode  Mnemonic  000 ii bbb
 ------  --------  ----------
-80      BCAA  0   100 00 000
-81      BCAA  1   100 00 001
-82      BCAA  2   100 00 010
-83      BCAA  3   100 00 011
-84      BCAA  4   100 00 100
-85      BCAA  5   100 00 101
-86      BCAA  6   100 00 110
-87      BCAA  7   100 00 111
-88      BSAA  0   100 01 000
-89      BSAA  1   100 01 001
-8A      BSAA  2   100 01 010
-8B      BSAA  3   100 01 011
-8C      BSAA  4   100 01 100
-8D      BSAA  5   100 01 101
-8E      BSAA  6   100 01 110
-8F      BSAA  7   100 01 111
-94      BCFL  4   100 10 100    ; or BCFL V
-95      BCFL  5   100 10 101    ; or BCFL C
-96      BCFL  6   100 10 110    ; or BCFL Z
-97      BCFL  7   100 10 111    ; or BCFL S
-9C      BSFL  4   100 11 100    ; or BSFL V
-9D      BSFL  5   100 11 101    ; or BSFL C
-9E      BSFL  6   100 11 110    ; or BSFL Z
-9F      BSFL  7   100 11 111    ; or BSFL S
+00      BCAA  0   000 00 000
+01      BCAA  1   000 00 001
+02      BCAA  2   000 00 010
+03      BCAA  3   000 00 011
+04      BCAA  4   000 00 100
+05      BCAA  5   000 00 101
+06      BCAA  6   000 00 110
+07      BCAA  7   000 00 111
+08      BSAA  0   000 01 000
+09      BSAA  1   000 01 001
+0A      BSAA  2   000 01 010
+0B      BSAA  3   000 01 011
+0C      BSAA  4   000 01 100
+0D      BSAA  5   000 01 101
+0E      BSAA  6   000 01 110
+0F      BSAA  7   000 01 111
+14      BCFL  4   000 10 100    ; or BCFL V
+15      BCFL  5   000 10 101    ; or BCFL C
+16      BCFL  6   000 10 110    ; or BCFL Z
+17      BCFL  7   000 10 111    ; or BCFL S
+1C      BSFL  4   000 11 100    ; or BSFL V
+1D      BSFL  5   000 11 101    ; or BSFL C
+1E      BSFL  6   000 11 110    ; or BSFL Z
+1F      BSFL  7   000 11 111    ; or BSFL S
 
 Constants Addressing Mode
                   Bit fields
-Opcode  Mnemonic  101  iiiii
+Opcode  Mnemonic  001  iiiii
 ------  --------  ----------
-A0      LDA0      101  00000
-A1      LDA1      101  00001
-A3      LDAF      101  00011
-A4      LDB0      101  00100
-A5      LDB1      101  00101
-A7      LDBF      101  00111
-A8      LDSF      101  01000
+20      LDA0      001  00000
+21      LDA1      001  00001
+23      LDAF      001  00011
+24      LDB0      001  00100
+25      LDB1      001  00101
+27      LDBF      001  00111
+28      LDSF      001  01000
 
 Indirect Addressing Mode
                    Bit fields
-Opcode  Mnemonic   11  iiiiii
+Opcode  Mnemonic   01  iiiiii
 ------  ---------  ----------
-C0      LOAD (MR)  11  000000
-C1      LOAD AB    11  000001
-C2      LOAD SL    11  000010
-C3      LOAD SH    11  000011
-C4      LOAD ML    11  000100
-C5      LOAD MH    11  000101
-C6      LOAD JL    11  000110
-C7      LOAD JH    11  000111
-C8      STOR (MR)  11  001000
-C9      STOR AB    11  001001
-CA      STOR SL    11  001010
-CB      STOR SH    11  001011
-CC      STOR ML    11  001100
-CD      STOR MH    11  001101
-CE      STOR JL    11  001110
-CF      STOR JH    11  001111
-D0      PUSH AA    11  010000
-D1      PUSH AB    11  010001
-D2      PUSH FL    11  010010
-D4      PUSH ML    11  010100
-D5      PUSH MH    11  010101
-D6      PUSH JL    11  010110
-D7      PUSH JH    11  010111
-D8      POPP AA    11  011000
-D9      POPP AB    11  011001
-DA      POPP FL    11  011010
-DC      POPP ML    11  011100
-DD      POPP MH    11  011101
-DE      POPP JL    11  011110
-DF      POPP JH    11  011111
-E0      COMP       11  100000
-E1      SUBB       11  100001
-E2      ADDD       11  100010
-E3      ANDD       11  100011
-E4      ORRR       11  100100
-E5      XORR       11  100101
-E6      NAND       11  100110
-E7      NORR       11  100111
-E8      NOTT       11  101000
-E9      NEGG       11  101001
-EA      SHRL       11  101010
-EB      SHLL       11  101011
-EC      SHRA       11  101100
-ED      SRLC       11  101101
-EE      SLLC       11  101110
-F0      JPVC       11  110000
-F1      JPVS       11  110001
-F2      JPCC       11  110010
-F3      JPCS       11  110011
-F4      JPZC       11  110100
-F5      JPZS       11  110101
-F6      JPSC       11  110110
-F7      JPSS       11  110111
-F8      INCA       11  111000
-F9      DECA       11  111001
-FA      INCB       11  111010
-FB      DECB       11  111011
-FC      INCM       11  111100
-FD      JUMP       11  111101
-FE      NOOP       11  111110
-FF      HALT       11  111111
+40      LOAD (MR)  01  000000
+41      LOAD AB    01  000001
+42      LOAD SL    01  000010
+43      LOAD SH    01  000011
+44      LOAD ML    01  000100
+45      LOAD MH    01  000101
+46      LOAD JL    01  000110
+47      LOAD JH    01  000111
+48      STOR (MR)  01  001000
+49      STOR AB    01  001001
+4A      STOR SL    01  001010
+4B      STOR SH    01  001011
+4C      STOR ML    01  001100
+4D      STOR MH    01  001101
+4E      STOR JL    01  001110
+4F      STOR JH    01  001111
+50      PUSH AA    01  010000
+51      PUSH AB    01  010001
+52      PUSH FL    01  010010
+54      PUSH ML    01  010100
+55      PUSH MH    01  010101
+56      PUSH JL    01  010110
+57      PUSH JH    01  010111
+58      POPP AA    01  011000
+59      POPP AB    01  011001
+5A      POPP FL    01  011010
+5C      POPP ML    01  011100
+5D      POPP MH    01  011101
+5E      POPP JL    01  011110
+5F      POPP JH    01  011111
+60      COMP       01  100000
+61      SUBB       01  100001
+62      ADDD       01  100010
+63      ANDD       01  100011
+64      ORRR       01  100100
+65      XORR       01  100101
+66      NAND       01  100110
+67      NORR       01  100111
+68      NOTT       01  101000
+69      NEGG       01  101001
+6A      SHRL       01  101010
+6B      SHLL       01  101011
+6C      SHRA       01  101100
+6D      SRLC       01  101101
+6E      SLLC       01  101110
+70      JPVC       01  110000
+71      JPVS       01  110001
+72      JPCC       01  110010
+73      JPCS       01  110011
+74      JPZC       01  110100
+75      JPZS       01  110101
+76      JPSC       01  110110
+77      JPSS       01  110111
+78      INCA       01  111000
+79      DECA       01  111001
+7A      INCB       01  111010
+7B      DECB       01  111011
+7C      INCM       01  111100
+7D      JUMP       01  111101
+7E      NOOP       01  111110
+7F      HALT       01  111111
 ```
 
 ## History
@@ -203,3 +199,5 @@ FF      HALT       11  111111
 | Date        | Changes                    |
 | ----------- | -------------------------- |
 | 13-Oct-2025 | Created - Design Version 2 |
+| 17-Oct-2025 | Opcode values re-arranged  |
+| 18-Oct-2025 | Optimizing the instruction set, better addressing mode grouping |

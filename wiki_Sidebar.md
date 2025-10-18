@@ -7,6 +7,7 @@
   - [Addressing Modes][9]
   - [Instructions][10]
   - [Opcodes][11]
+  - [Boot and Reset Conditions][13]
 - Previous Design
   - [Registers][4]
   - [Addressing Modes][5]
@@ -27,3 +28,4 @@
 [10]: https://github.com/Andy4495/Homemade-CPU/wiki/Instructions
 [11]: https://github.com/Andy4495/Homemade-CPU/wiki/Opcodes
 [12]: https://github.com/Andy4495/Homemade-CPU/wiki/Changes-From-Version-1
+[13]: https://github.com/Andy4495/Homemade-CPU/wiki/Boot-and-Reset
