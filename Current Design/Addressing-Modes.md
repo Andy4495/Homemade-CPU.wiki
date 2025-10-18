@@ -8,14 +8,14 @@
 
 See the [Instructions][1] wiki page to see which addressing modes are supported by each CPU instruction.
 
-| Mode              | Abbrev   | Description                                                                |
-| ----------------- | -------- | -------------------------------------------------------------------------- |
-| Immediate         | IMM      | Operand is a literal value, either a 4-bit value preceded by `#`, or a constant implied by the opcode   |
-| Register Indirect | IND      | Register contains the address of the operand                               |
+| Mode              | Abbrev   | Description                                                 |
+| ----------------- | -------- | ----------------------------------------------------------- |
+| Immediate         | IMM      | Operand is a literal 4-bit value                            |
+| Register Indirect | IND      | Register contains the address of the operand                |
 | Register Direct   | DIR      | Operands are CPU registers, result is placed in register, no memory access |
-| Implicit          | IMP      | Stack operations implicity use and update SP.                              |
-| Bit               | BIT      | Manipulate a specific bit within a register                                |
-| Other             | N/A      | Instructions that don't have operands or an addressing mode                |
+| Implicit          | IMP      | Stack operations implicity use and update SP                |
+| Bit               | BIT      | Manipulate a specific bit within a register                 |
+| Other             | N/A      | Instructions that don't have operands or an addressing mode |
 
 ## Unsupported Modes
 

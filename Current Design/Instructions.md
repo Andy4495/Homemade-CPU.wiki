@@ -17,14 +17,14 @@ The Flags column indicates how flags are affected by the operation:
 
 | Mnemonic | Description                              | Mode     | `ZCSV` (Flags) | Notes |
 | -------- | ---------------------------------------- | -------- | -------------- | ----- |
-| `LDAL`   | Immediate into `AA`, lower nibble        | IMM      | `----`         |       |
-| `LDAH`   | Immediate into `AA`, upper nibble        | IMM      | `----`         |       |
-| `LDBL`   | Immediate into `AB`, lower nibble        | IMM      | `----`         |       |
-| `LDBH`   | Immediate into `AB`, upper nibble        | IMM      | `----`         |       |
-| `LJLL`   | Immediate into `JL`, lower nibble        | IMM      | `----`         |       |
-| `LJLH`   | Immediate into `JL`, upper nibble        | IMM      | `----`         |       |
-| `LJHL`   | Immediate into `JH`, lower nibble        | IMM      | `----`         |       |
-| `LJHH`   | Immediate into `JH`, upper nibble        | IMM      | `----`         |       |
+| `LDAL`   | Immediate value into `AA`, lower nibble  | IMM      | `----`         |       |
+| `LDAH`   | Immediate value into `AA`, upper nibble  | IMM      | `----`         |       |
+| `LDBL`   | Immediate value into `AB`, lower nibble  | IMM      | `----`         |       |
+| `LDBH`   | Immediate value into `AB`, upper nibble  | IMM      | `----`         |       |
+| `LJLL`   | Immediate value into `JL`, lower nibble  | IMM      | `----`         |       |
+| `LJLH`   | Immediate value into `JL`, upper nibble  | IMM      | `----`         |       |
+| `LJHL`   | Immediate value into `JH`, lower nibble  | IMM      | `----`         |       |
+| `LJHH`   | Immediate value into `JH`, upper nibble  | IMM      | `----`         |       |
 | `LOAD`   | Memory into `AA`                         | IND      | `----`         |       |
 | `STOR`   | `AA` into memory                         | IND      | `----`         |       |
 | `MOVE`   | Move register to/from `AA`               | DIR      | `----`         |       |
@@ -60,7 +60,6 @@ The Flags column indicates how flags are affected by the operation:
 | `LDB0`   | Load `AB` with $00                       | DIR      | `----`         | Loads register with 8-bit value in single instruction |
 | `LDB1`   | Load `AB` with $01                       | DIR      | `----`         | Loads register with 8-bit value in single instruction |
 | `LDBF`   | Load `AB` with $FF (2's complement -1)   | DIR      | `----`         | Loads register with 8-bit value in single instruction |
-| `LDSF`   | Load `SP` with $FFFF                     | DIR      | `----`         | Loads register with 16-bit value in single instruction |
 | `JPVC`   | Jump if Overflow flag is clear           | IND      | `----`         | If true, jump to address in `JR` |
 | `JPVS`   | Jump if Overflow flag is set             | IND      | `----`         | If true, jump to address in `JR` |
 | `JPCC`   | Jump if Carry flag is clear              | IND      | `----`         | If true, jump to address in `JR` |
