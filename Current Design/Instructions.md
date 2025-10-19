@@ -80,7 +80,7 @@ The Flags column indicates how flags are affected by the operation:
 
 #### `MOVE`
 
-`MOVE` moves values between `AA` and another register. For example, `MOVE AA->BA` or `MOVE JL->AA`. Register `AA` must be one of the operands of the `MOVE` instruction.
+`MOVE` moves values between `AA` and another register. For example, `MOVE AA->BA` or `MOVE JL->AA`. Register `AA` must be the source or destination of the `MOVE` instruction.
 
 #### `ADDD` and `SUBB`
 
