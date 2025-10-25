@@ -1,0 +1,58 @@
+# Progress Blog
+
+## 2025-Oct-24: Starting on the Hardware
+
+Now that I have a pretty good idea on the design of the CPU, it's time to get started on the hardware.
+
+### Clock Generator
+
+Once this design is fully realized and implemented on a PCB, it should be able to run at a clock rate of several MHz. However, until then, I will want to run it at a much lower speed for testing and debugging. I have three different clock generator circuits.
+
+#### Manual Clock
+
+The manual clock generator makes it easy to test and verify the functionality of the circuits as I build them and can also be used for debugging where single-stepping the clock will be useful.
+
+The manual clock circuit is just two push buttons debounced with an [SR-latch][4] implemented with two NAND gates from a [74HC00][5] chip and a couple pull-up resistors.
+
+![Manual Clock Schematic][3]
+
+This circuit lets me manually toggle clock transitions from low-to-high and high-to-low as needed to check the circuit operation.
+
+#### Selectable Clock Rates (Slow)
+
+This setup uses an Arduino UNO and a [simple sketch][6] that lets me select a desired clock rate (from 31 Hz to 65535 Hz). This is useful for running tests that would be too cumbersome to manually toggle the clock (e.g., testing that the PC counter chips correctly cascade the output of the 4-bit counters to the next counter block). It also gives me an indication that the circuit is robust enough to move on to MHz range testing.
+
+#### Megahertz Clock
+
+For clock rates in the MHz range, I plan to use a TTL Clock Oscillator. These parts integrate the resonator and oscillator components along with a buffer circuit into a single package, rather than having to deal with multiple discrete parts to create the clock signal.
+
+## 2025-Oct-15: Design Version 2
+
+Once I started working on the hardware for my original design, I quickly realized that two-byte opcodes were not going to work (or were at least going to make the hardware much more complicated than I envisioned). I needed to move to a single-byte instruction length. See the [wiki][8] pages under the "Current Design" heading for the updated design. The old design is available under the "Previous Design" heading. I have updated the [emulator/disassembler][7] to the Version 2 design.
+
+## 2025-Oct-10: Emulator and Disassembler
+
+I have completed the implementation and limited testing of an [emulator and disassembler][7] for my CPU design.
+
+## 2025-Oct-03: Initial Design
+
+I have created and documented an initial design including register list, addressing modes, supported instructions, opcode structure and opcode list. See the [wiki][8] for details.
+
+## 2025-Sep-11: Start My Homemade CPU Project
+
+Starting on my homemade CPU. Created this repo and associated wiki. Getting started on the design.
+
+## References
+
+- Online logic-gate schematic generator [tool][1]
+- EasyEda PCB design software, [pro version][2]
+- Clock circuit schematics: [manual][3]
+
+[1]: https://www.circuit-diagram.org/editor/
+[2]: https://easyeda.com/page/download
+[3]: https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/hardware/SCH-manual_clock.svg "Created with https://www.circuit-diagram.org/editor/"
+[4]: https://en.wikipedia.org/wiki/Flip-flop_(electronics)#SR_NAND_latch
+[5]: https://www.ti.com/lit/ds/symlink/sn74hc00.pdf
+[6]: https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/src/variable_clock_generator/variable_clock_generator.inno
+[7]: https://github.com/Andy4495/emulator-8-bit
+[8]: https://github.com/Andy4495/Homemade-CPU/wiki

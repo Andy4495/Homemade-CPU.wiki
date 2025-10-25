@@ -1,6 +1,7 @@
 # Navigation
 
 - [Home][1]
+- [Progress Blog][14]
 - Current Design
   - [Changes From Version 1][12]
   - [Registers][8]
@@ -29,3 +30,4 @@
 [11]: https://github.com/Andy4495/Homemade-CPU/wiki/Opcodes
 [12]: https://github.com/Andy4495/Homemade-CPU/wiki/Changes-From-Version-1
 [13]: https://github.com/Andy4495/Homemade-CPU/wiki/Boot-and-Reset
+[14]: https://github.com/Andy4495/Homemade-CPU/wiki/Blog
