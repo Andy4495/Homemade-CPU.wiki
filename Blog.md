@@ -2,7 +2,7 @@
 
 ## 2025-Oct-24: Starting on the Hardware
 
-Now that I have a pretty good idea on the design of the CPU, it's time to get started on the hardware.
+Now that I have a pretty good idea on the design of the CPU, it's time to get started on the hardware. The first step is generating a clock signal. While the clock is not technically a part of the CPU itself, it is a key input into the system and is necessary for any testing of the hardware.
 
 ### Clock Generator
 
@@ -53,6 +53,6 @@ Starting on my homemade CPU. Created this repo and associated wiki. Getting star
 [3]: https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/hardware/SCH-manual_clock.svg "Created with https://www.circuit-diagram.org/editor/"
 [4]: https://en.wikipedia.org/wiki/Flip-flop_(electronics)#SR_NAND_latch
 [5]: https://www.ti.com/lit/ds/symlink/sn74hc00.pdf
-[6]: https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/src/variable_clock_generator/variable_clock_generator.inno
+[6]: https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/src/variable_clock_generator/variable_clock_generator.ino
 [7]: https://github.com/Andy4495/emulator-8-bit
 [8]: https://github.com/Andy4495/Homemade-CPU/wiki
