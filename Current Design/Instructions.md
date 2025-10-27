@@ -128,8 +128,8 @@ In addition to core instructions listed above, several additional instructions w
 | `CM16`   | 2's complement 16 bit value              | `Z0S0`         |       |
 | `XNOR`   | Bitwise XNOR on `AA`                     | `Z000`         | `XORR` then `NOTT` |
 | `LJMP`   | Long jump                                | ----           | Combines `LJLL`, `LJLH`, `LJHL`, `LJHH`, `JUMP` into single instruction |
-| `CALL`   | Call subroutine                          | ----           | Push `PC`, `FL`, `AA`, `AB`, `MR`, `JR` to stack and jump to location |
-| `RETU`   | Return from subroutine                   | ----           | Pop `PC`, `FL`, `AA`, `AB`, `MR`, `JR` from stack and continue at PC  |
+| `CALL`   | Call subroutine                          | ----           | Push `PC` to stack and jump to location in `JR` |
+| `RETU`   | Return from subroutine                   | ----           | Pop `JR` from stack and jump to location in `JR` |
 | `CAZS`   | Call subroutine if Zero flag set         | ----           |       |
 | `CAZC`   | Call subroutine if Zero flag clear       | ----           |       |
 | `CACS`   | Call subroutine if Carry flag set        | ----           |       |
@@ -139,9 +139,9 @@ In addition to core instructions listed above, several additional instructions w
 | `CAVS`   | Call subroutine if Overflow  flag set    | ----           |       |
 | `CAVC`   | Call subroutine if Overflow  flag clear  | ----           |       |
 
-The `CALL` and `CAxx` instructions need to calculate the "future" PC value at the end of the call sequence, storing and pushing the value using `JR`. `JR` JR is not preserved for use inside the subroutine (it is preserved from the stack upon return).
+The `CALL` and `CAxx` instructions need to calculate the "future" PC value at the end of the call sequence, storing and pushing the value using `JR`. `JR` is not preserved by `CALL` and `RETU`. The calling routine needs to save/push whatever values it wants to preserve before calling the subroutine, and needs to restore/pop any previously saved values after returning. (Note that previously, I had `CALL` push all the registers to the stack and `RETU` to pop them back off. I realized that creates significant overhead for subroutine calls and created other design complications.)
 
-The `RETU` instruction needs pop the return address to `JH` and `JL` and then use the register mode version of the `JUMP` command.
+The `RETU` instruction pops the return address to `JH` and `JL` and then use `JUMP` command to return to the instruction after the `CALL`.
 
 Index mode instructions may be added later. They aren't strictly necessary, but make using arrays a lot easier.
 
