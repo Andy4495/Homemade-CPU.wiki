@@ -28,8 +28,9 @@ The Flags column indicates how flags are affected by the operation:
 | `LOAD`   | Memory into `AA`                         | IND      | `----`         |       |
 | `STOR`   | `AA` into memory                         | IND      | `----`         |       |
 | `MOVE`   | Move register to/from `AA`               | DIR      | `----`         |       |
-| `PUSH`   | Push register onto the stack             | IMP      | `----`         |       |
-| `POPP`   | Pop stack into register                  | IMP      | `----`         |       |
+| `EXCH`   | `AA` <-> `AB`                            | DIR      | `----`         | Exchange registers `AA` and `AB` |
+| `PUSH`   | Push register onto the stack             | IMP      | `----`         | Supports registers `AA` and `FL` only |
+| `POPP`   | Pop stack into register                  | IMP      | `----`         | Supports registers `AA` and `FL` only |
 | `COMP`   | `AB` - `AA`, result discarded            | DIR      | `ZCSV`         |       |
 | `SUBB`   | `AA` <- `AA` - `AB`                      | DIR      | `ZCSV`         |       |
 | `ADDD`   | `AA` <- `AA` + `AB`                      | DIR      | `ZCSV`         |       |
@@ -39,7 +40,7 @@ The Flags column indicates how flags are affected by the operation:
 | `NAND`   | `AA` <- !(`AA` & `AB`)                   | DIR      | `Z000`         |       |
 | `NORR`   | `AA` <- !(`AA` \| `AB`)                  | DIR      | `Z000`         |       |
 | `NOTT`   | `AA` <- !(`AA`)                          | DIR      | `Z000`         | 1's complement |
-| `NEGG`   | `AA` <- 0 - `AA`                         | DIR      | `Z000`         | 2's complement |
+| `NEGA`   | `AA` <- 0 - `AA`                         | DIR      | `Z000`         | 2's complement |
 | `SHRL`   | Shift right logical on `AA`              | DIR      | `ZC00`         | Bit 0 is shifted into `C`; bit 7 is set to 0 |
 | `SHLL`   | Shift left logical on `AA`               | DIR      | `ZC00`         | Bit 7 is shifted into `C`; bit 0 is set to 0 |
 | `SHRA`   | Shift right arithmetic on `AA`           | DIR      | `ZCS0`         | Bit 7 is shifted into itself and bit 6; bit 0 is shifted into `C` |
@@ -81,6 +82,10 @@ The Flags column indicates how flags are affected by the operation:
 #### `MOVE`
 
 `MOVE` moves values between `AA` and another register. For example, `MOVE AA->BA` or `MOVE JL->AA`. Register `AA` must be the source or destination of the `MOVE` instruction.
+
+#### `EXCH`
+
+`EXCH` swaps registers `AA` and `AB`. This will probably be implemented by updating control lines rather than actually moving bits between registers. Note that `AB` never contains results of operations, so using it as temporary storage for a result value in `AA` (instead of storing it in memory) could be useful in certain cases.
 
 #### `ADDD` and `SUBB`
 
@@ -151,3 +156,4 @@ Index mode instructions may be added later. They aren't strictly necessary, but 
 | ----------- | -------------------------- |
 | 14-Oct-2025 | Created - Design Version 2 |
 | 18-Oct-2025 | Optimizing the instruction set |
+| 28-Oct-2025 | Add `EXCH` instruction, clarify `PUSH`, `POPP` |

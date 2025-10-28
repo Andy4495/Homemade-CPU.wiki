@@ -79,24 +79,15 @@ Implicit Mode
 Opcode  Mnemonic   0011 dddd
 ------  --------   ----------
 30      PUSH AA    0011  0000
-31      PUSH AB    0011  0001
 32      PUSH FL    0011  0010
-34      PUSH ML    0011  0100
-35      PUSH MH    0011  0101
-36      PUSH JL    0011  0110
-37      PUSH JH    0011  0111
 38      POPP AA    0011  1000
-39      POPP AB    0011  1001
 3A      POPP FL    0011  1010
-3C      POPP ML    0011  1100
-3D      POPP MH    0011  1101
-3E      POPP JL    0011  1110
-3F      POPP JH    0011  1111
 
 Direct Mode (and NOOP, HALT)
                      Bit fields
 Opcode  Mnemonic     01  000000
 ------  -----------  ----------
+40      EXCH         01  000000
 41      MOVE AB->AA  01  000001
 42      MOVE SL->AA  01  000010
 43      MOVE SH->AA  01  000011
@@ -161,3 +152,4 @@ Fx      LJHH #d   1 111 dddd
 | 13-Oct-2025 | Created - Design Version 2 |
 | 17-Oct-2025 | Opcode values re-arranged  |
 | 18-Oct-2025 | Optimizing the instruction set, better addressing mode grouping |
+| 25-Oct-2025 | Scale back `PUSH`, `POPP`; add `EXCH` |

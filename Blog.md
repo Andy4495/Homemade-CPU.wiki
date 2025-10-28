@@ -1,5 +1,11 @@
 # Progress Blog
 
+## 2025-Oct-28: Instruction Set Update
+
+As I was working on the overall block diagram and data connections between the various components, I realized that implementing the `PUSH` and `POPP` stack operations for every register makes the internal CPU connections much more complicated than I wanted, for instructions that likely won't be used very often. The only registers now supported by `PUSH` and `POPP` are `AA` and `FL`.
+
+I also realized that a much more useful operation would be to have a way to store `AA` without having to write it to memory. Since `AB` is not used as the result of any operations, it could be useful as a "scratch" register if you need to temporarily store the value of `AA`. So I added the `EXCH` instruction, which swaps the values in registers `AA` and `AB`. This can also be useful when pushing items to the stack: temporarily store the value of `AA` in `AB`, use `AA` to push/pop whatever registers you need to save, then `EXCH` register `AA` back. [Opcode list][9] and the [emulator][7] have been updated. The implementation of the `EXCH` instruction won't actually move the bits between the two registers, but will update the control signals so that they point to the other register.
+
 ## 2025-Oct-24: Starting on the Hardware
 
 Now that I have a pretty good idea on the design of the CPU, it's time to get started on the hardware. The first step is generating a clock signal. While the clock is not technically a part of the CPU itself, it is a key input into the system and is necessary for any testing of the hardware.
@@ -56,3 +62,4 @@ Starting on my homemade CPU. Created this repo and associated wiki. Getting star
 [6]: https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/src/variable_clock_generator/variable_clock_generator.ino
 [7]: https://github.com/Andy4495/emulator-8-bit
 [8]: https://github.com/Andy4495/Homemade-CPU/wiki
+[9]: https://github.com/Andy4495/Homemade-CPU/wiki/Opcodes
