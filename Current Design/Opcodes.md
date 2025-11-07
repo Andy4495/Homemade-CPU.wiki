@@ -6,7 +6,7 @@
 
 ### Bit Addressing Mode (`000 r v bbb`)
 
-Bit Addressing modes has bits 7 - 5 set to `000`. Bit 4 specifies the register (`AA` or `FL`). Bit 3 specifies the operation (set or clear). Bits 2 - 0 specify the bit position or flag.
+Bit Addressing mode (plus the `NOOP` instruction) has bits 7 - 5 set to `000`. Bit 4 specifies the register (`AA` or `FL`). Bit 3 specifies the operation (set or clear). Bits 2 - 0 specify the bit position or flag.
 
 ### Indirect Addressing Mode (`0010 iiii`)
 
@@ -18,7 +18,7 @@ Implicit addressing mode has bit 7 - 4 set to `0011`. Bits 3 - 0 specify the ind
 
 ### Direct Addressing Mode (`01 iiiiii`)
 
-Direct addressing mode (plus the `NOOP` and `HALT` instructions) has bits 7 - 6 set to `01`. Bits 5 - 0 specify the individual instruction.
+Direct addressing mode (plus the `HALT` instruction) has bits 7 - 6 set to `01`. Bits 5 - 0 specify the individual instruction.
 
 ### Immediate Addressing Mode (`1 rrr dddd`)
 
@@ -29,34 +29,35 @@ Immediate addressing mode has bit 7 set to `1`. Bits 6 - 4 specify the register 
 Opcodes which are not listed are reserved for future use. Functionality of unlisted opcodes should not be assumed to work the same in future iterations of the CPU.
 
 ```text
-Bit Addressing Mode
+Bit Addressing Mode (and NOOP)
                    Bit fields
 Opcode  Mnemonic   000 r v bbb
 ------  --------   -----------
-00      BCAA  0    000 0 0 000
-01      BCAA  1    000 0 0 001
-02      BCAA  2    000 0 0 010
-03      BCAA  3    000 0 0 011
-04      BCAA  4    000 0 0 100
-05      BCAA  5    000 0 0 101
-06      BCAA  6    000 0 0 110
-07      BCAA  7    000 0 0 111
-08      BSAA  0    000 0 1 000
-09      BSAA  1    000 0 1 001
-0A      BSAA  2    000 0 1 010
-0B      BSAA  3    000 0 1 011
-0C      BSAA  4    000 0 1 100
-0D      BSAA  5    000 0 1 101
-0E      BSAA  6    000 0 1 110
-0F      BSAA  7    000 0 1 111
-14      BCFL  4    000 1 0 100    ; or BCFL V
-15      BCFL  5    000 1 0 101    ; or BCFL C
-16      BCFL  6    000 1 0 110    ; or BCFL Z
-17      BCFL  7    000 1 0 111    ; or BCFL S
-1C      BSFL  4    000 1 1 100    ; or BSFL V
-1D      BSFL  5    000 1 1 101    ; or BSFL C
-1E      BSFL  6    000 1 1 110    ; or BSFL Z
-1F      BSFL  7    000 1 1 111    ; or BSFL S
+00      NOOP       000 0 0 000
+04      BCFL  4    000 0 0 100    ; or BCFL V
+05      BCFL  5    000 0 0 101    ; or BCFL C
+06      BCFL  6    000 0 0 110    ; or BCFL Z
+07      BCFL  7    000 0 0 111    ; or BCFL S
+0C      BSFL  4    000 0 1 100    ; or BSFL V
+0D      BSFL  5    000 0 1 101    ; or BSFL C
+0E      BSFL  6    000 0 1 110    ; or BSFL Z
+0F      BSFL  7    000 0 1 111    ; or BSFL S
+10      BCAA  0    000 1 0 000
+11      BCAA  1    000 1 0 001
+12      BCAA  2    000 1 0 010
+13      BCAA  3    000 1 0 011
+14      BCAA  4    000 1 0 100
+15      BCAA  5    000 1 0 101
+16      BCAA  6    000 1 0 110
+17      BCAA  7    000 1 0 111
+18      BSAA  0    000 1 1 000
+19      BSAA  1    000 1 1 001
+1A      BSAA  2    000 1 1 010
+1B      BSAA  3    000 1 1 011
+1C      BSAA  4    000 1 1 100
+1D      BSAA  5    000 1 1 101
+1E      BSAA  6    000 1 1 110
+1F      BSAA  7    000 1 1 111
 
 Indirect Addressing Mode
                    Bit fields
@@ -83,7 +84,7 @@ Opcode  Mnemonic   0011 dddd
 38      POPP AA    0011  1000
 3A      POPP FL    0011  1010
 
-Direct Mode (and NOOP, HALT)
+Direct Mode (and HALT)
                      Bit fields
 Opcode  Mnemonic     01  000000
 ------  -----------  ----------
@@ -128,7 +129,6 @@ Opcode  Mnemonic     01  000000
 6C      LDB0         01  101100
 6D      LDB1         01  101101
 6F      LDBF         01  101111
-7E      NOOP         01  111110
 7F      HALT         01  111111
 
 Immediate Mode
@@ -153,3 +153,4 @@ Fx      LJHH #d   1 111 dddd
 | 17-Oct-2025 | Opcode values re-arranged  |
 | 18-Oct-2025 | Optimizing the instruction set, better addressing mode grouping |
 | 25-Oct-2025 | Scale back `PUSH`, `POPP`; add `EXCH` |
+| 06-Nov-2025 | Rearranged Bit Addressing opcodes so that NOOP can have opcode $00 |

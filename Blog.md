@@ -1,5 +1,35 @@
 # Progress Blog
 
+## 2025-Nov-07: Fetch: Program Counter and Instruction Register Hardware
+
+I have implemented the `PC` and Fetch logic in hardware: the clock increments the `PC` and fetches an instruction into `IR` with each clock cycle. `PC` is incremented on the rising edge of the clock, and `IR` latches the instruction from memory on the falling edge.
+
+![Breadboard](https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/pics/PC-IR-Fetch.JPG)
+
+There is some additional logic to ensure that the first clock edge after coming out of reset is falling, so that the first instruction is read from memory location 0x0000:
+
+- The external /EXT_RST signal is fed into the D and /CLR inputs of a 74HC74 DFF
+- The external EXT_CLK signal is fed into the CLK inputs of the DFF
+- The Q (non-inverted) output of the DFF is used as the /RST signal internal to the CPU
+- The internal /RST will only go inactive after a rising edge of EXT_CLK (since it is latched by DFF)
+- The /Q (inverted) output of the DFF is fed to an OR gate on a 74HC32 along with the external CLK signal, producing a CLK signal used internally by the CPU
+- This CLK signal is only active when /RST is inactive (high)
+- The internal CLK signal is at a constant high level when /RST is active
+- By latching the reset signal and forcing CLK high during reset, then the first clock transition after reset is a falling edge
+- The falling edge of CLK latches in data into `IR` from the address of the current `PC`, which is cleared to 0x0000 by reset
+- The rising edge of CLK then increments `PC` to address 0x0001
+
+Schematics:
+
+- [`PC` and Reset Logic][10]
+- [`IR` and Memory][11]
+
+Note that the Memory (EPROM in this case) is not part of the CPU, but is a necessary component of the overall system. I have it drawn on the same schematic sheet with `IR` for now as a convenience, but it will be split into a separate sheet in a future iteration.
+
+### Instruction Set Update
+
+I have also made a slight change to the instruction set. I re-arranged the Bit Addressing Mode opcodes so that I could free up opcode 0x00 for the `NOOP` instruction. It just makes the overall design simpler if 0x00 is `NOOP`. The [emulator][7] has been updated accordingly.
+
 ## 2025-Oct-28: Instruction Set Update
 
 As I was working on the overall block diagram and data connections between the various components, I realized that implementing the `PUSH` and `POPP` stack operations for every register makes the internal CPU connections much more complicated than I wanted, for instructions that likely won't be used very often. The only registers now supported by `PUSH` and `POPP` are `AA` and `FL`.
@@ -63,3 +93,5 @@ Starting on my homemade CPU. Created this repo and associated wiki. Getting star
 [7]: https://github.com/Andy4495/emulator-8-bit
 [8]: https://github.com/Andy4495/Homemade-CPU/wiki
 [9]: https://github.com/Andy4495/Homemade-CPU/wiki/Opcodes
+[10]: https://github.com/Andy4495/Homemade-CPU/blob/main/schematic/PC_and_RST-251107.pdf
+[11]: https://github.com/Andy4495/Homemade-CPU/blob/main/schematic/IR_and_Memory-251107.pdf
