@@ -1,6 +1,6 @@
 # Progress Blog
 
-## 2025-Nov-07: Fetch: Program Counter and Instruction Register Hardware
+## 2025-Nov-07: Fetch Logic - Program Counter and Instruction Register Hardware
 
 I have implemented the `PC` and Fetch logic in hardware: the clock increments the `PC` and fetches an instruction into `IR` with each clock cycle. `PC` is incremented on the rising edge of the clock, and `IR` latches the instruction from memory on the falling edge.
 
