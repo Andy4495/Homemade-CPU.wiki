@@ -1,5 +1,7 @@
 # Boot and Reset Conditions
 
+*This is Version 2 of the CPU design.*
+
 The state of the processor at reset:
 
 - The external reset signal is fed through a DFF and OR'd with the clock to ensure that the first clock edge after a reset is a rising edge, which performs an instruction fetch from address 0x0000
