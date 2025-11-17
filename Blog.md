@@ -1,5 +1,17 @@
 # Progress Blog
 
+## 2025-Nov-17: Fetch Logic - Transferred to Protoboard
+
+I transferred my PC and IR circuit from a solderless breadboard to a soldered breadboard. I needed breadboard space for my next circuit block implementation, and the PC/IR circuit is stable and fairly complete.
+
+Protoboard:
+
+![Protoboard](https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/pics/PC-IR-Fetch-Proto.JPG)
+
+Compared to the original breadboard:
+
+![Breadboard](https://raw.githubusercontent.com/Andy4495/Homemade-CPU/refs/heads/main/pics/PC-IR-Fetch.JPG)
+
 ## 2025-Nov-07: Fetch Logic - Program Counter and Instruction Register Hardware
 
 I have implemented the `PC` and Fetch logic in hardware: the clock increments the `PC` and fetches an instruction into `IR` with each clock cycle. `PC` is incremented on the rising edge of the clock, and `IR` latches the instruction from memory on the falling edge.
