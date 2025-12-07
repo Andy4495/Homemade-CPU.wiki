@@ -1,5 +1,74 @@
 # Progress Blog
 
+## 2025-Dec-06: Instruction Set Updates
+
+I made some updates to the instruction set and hardware design:
+
+- Moved the `EXCH` instruction from the core CPU implementation to the assembler
+  - That instruction in particular required too many connections to and from `AB` and `AA`
+- Removed the hardcoded load instructions (`LDA1`, `LDAF`, `LDB1`, `LDBF`)
+  - These provided minimal benefit (1 clock cycle) compared to the additonal hardware needed
+- Moved the bit set and clear instructions for `AA` (`BCAA`, `BSAA`) to be implemented by the assembler
+- Created another register (`AC`) which can be used as a counter register for loops and for temporary storage. It is not connected to the ALU or `AB`, so minimal additional hardware is needed.
+  - Relevant instructions were added to support the new register
+
+The [emulator][7] has been updated with these changes.
+
+### Design changes
+
+#### New Register `AC`
+
+I have added another register: `AC`. This register has limited functionality, and is easy to implement. It is not connected to the ALU and cannot be used for arithmetic operations. It is supported by the `MOVE` instructions and can be used for temporary storage. It can also be used as a counter for loop operations with the `INCC` instruction (`INCC` sets the `Z` flag if the result is zero).
+
+#### Assembler Instructions Moved From Core CPU to Assembler Implementation
+
+| Mnemonic | Previous Opcode | Clocks | Side Effects              | Assembler Implementation             |
+| -------- | --------------- | ------ | ------------------------- | ------------------------------------ |
+| `BCAA`   | 0x10 - 0x17     |      3 | `AB` modified             | Load `AB` with bit mask, then `ANDD` |
+| `BSAA`   | 0x18 - 0x1F     |      3 | `AB` modified             | Load `AB` with bit mask, then `ORRR` |
+| `EXCH`   | 0x40            |      6 | Uses stack, `AC` modified | `PUSH AA`, `AB->AA`, `AA->AC`, `POP AA`, `AA->AB`, `AC->AA` |
+
+#### New Core CPU Instructions
+
+| Mnemonic      | Opcode | Previous opcode mnemonic |
+| ------------- | ------ | ------------------------ |
+| `MOVE AC->AA` | 0x41   | `MOVE AB->AA`            |
+| `MOVE AA->AC` | 0x49   | `MOVE AA->AB`            |
+| `XNOR`        | 0x5A   | `SHRL`                   |
+| `INCC`        | 0x63   | `DECB`                   |
+| `LDC0`        | 0x6A   | N/A                      |
+
+#### Modified Instructions
+
+| Mnemonic      | New opcode | Old opcode        |
+| ------------- | ---------- | ----------------- |
+| `MOVE AB->AA` | 0x40       | 0x41              |
+| `MOVE AA->AB` | 0x48       | 0x49              |
+| `LDB0`        | 0x69       | 0x6c              |
+| `PUSH FL`     | 0x31       | 0x32              |
+| `POPP AA`     | 0x34       | 0x38              |
+| `POPP FL`     | 0x35       | 0x39              |
+
+Also, all shift instruction opcodes are increased by 1 (i.e., 0x5A - 0x5E are now 0x5B - 0x5F).
+
+#### Removed Instructions
+
+| Mnemonic      | Opcode | Reason                                                    |
+| ------------- | ------ | --------------------------------------------------------- |
+| `DECB`        | 0x63   | Limited usefulness; user register `AC` for loops          |
+| `LDA1`        | 0x69   | Limited usefulness; only saves one clock cycle            |
+| `LDAF`        | 0x6B   | Limited usefulness; only saves one clock cycle            |
+| `LDB1`        | 0x6D   | Limited usefulness; only saves one clock cycle            |
+| `LDBF`        | 0x6F   | Limited usefulness; only saves one clock cycle            |
+
+#### Other Instruction Notes
+
+- `SUBB` and `NEGA` (2's complement) can be implemeted in a single clock cycle with a [multiplexer][12]-adder based [ALU][13] (74HC153 MUX, 74HC283 adder)
+- `INCA` can be implemented with a hardcoded 0x01 on ALU
+- `DECA` can be implemented with a hardcoded 0xFF on ALU
+- `INCB`and `INCC` can be implemented using counter functionality of the register; `INCB` does not affect flags
+- `LDA0`, `LDB0`, `LDC0` can be implemented using the CLR/RST control line on the register chip
+
 ## 2025-Nov-17: Fetch Logic - Transferred to Protoboard
 
 I transferred my PC and IR circuit from a solderless breadboard to a soldered breadboard. I needed breadboard space for my next circuit block implementation, and the PC/IR circuit is stable and fairly complete.
@@ -107,3 +176,5 @@ Starting on my homemade CPU. Created this repo and associated wiki. Getting star
 [9]: https://github.com/Andy4495/Homemade-CPU/wiki/Opcodes
 [10]: https://github.com/Andy4495/Homemade-CPU/blob/main/schematic/PC_and_RST-251107.pdf
 [11]: https://github.com/Andy4495/Homemade-CPU/blob/main/schematic/IR_and_Memory-251107.pdf
+[12]: http://6502.org/users/dieter/a1/a1_4.htm
+[13]: http://6502.org/users/dieter/a1/a1_6.htm

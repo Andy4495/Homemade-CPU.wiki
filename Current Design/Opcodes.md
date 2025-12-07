@@ -4,9 +4,9 @@
 
 ## Opcode format
 
-### Bit Addressing Mode (`000 r v bbb`)
+### Bit Addressing Mode (`0000 v bbb`)
 
-Bit Addressing mode (plus the `NOOP` instruction) has bits 7 - 5 set to `000`. Bit 4 specifies the register (`AA` or `FL`). Bit 3 specifies the operation (set or clear). Bits 2 - 0 specify the bit position or flag.
+Bit Addressing mode (plus the `NOOP` instruction) has bits 7 - 4 set to `0000`. Bit 3 specifies the operation (set or clear). Bits 2 - 0 specify the bit position or flag.
 
 ### Indirect Addressing Mode (`0010 iiii`)
 
@@ -42,22 +42,6 @@ Opcode  Mnemonic   000 r v bbb
 0D      BSFL  5    000 0 1 101    ; or BSFL C
 0E      BSFL  6    000 0 1 110    ; or BSFL Z
 0F      BSFL  7    000 0 1 111    ; or BSFL S
-10      BCAA  0    000 1 0 000
-11      BCAA  1    000 1 0 001
-12      BCAA  2    000 1 0 010
-13      BCAA  3    000 1 0 011
-14      BCAA  4    000 1 0 100
-15      BCAA  5    000 1 0 101
-16      BCAA  6    000 1 0 110
-17      BCAA  7    000 1 0 111
-18      BSAA  0    000 1 1 000
-19      BSAA  1    000 1 1 001
-1A      BSAA  2    000 1 1 010
-1B      BSAA  3    000 1 1 011
-1C      BSAA  4    000 1 1 100
-1D      BSAA  5    000 1 1 101
-1E      BSAA  6    000 1 1 110
-1F      BSAA  7    000 1 1 111
 
 Indirect Addressing Mode
                    Bit fields
@@ -80,23 +64,24 @@ Implicit Mode
 Opcode  Mnemonic   0011 dddd
 ------  --------   ----------
 30      PUSH AA    0011  0000
-32      PUSH FL    0011  0010
-38      POPP AA    0011  1000
-3A      POPP FL    0011  1010
+31      PUSH FL    0011  0001
+34      POPP AA    0011  0100
+35      POPP FL    0011  0101
 
 Direct Mode (and HALT)
                      Bit fields
 Opcode  Mnemonic     01  000000
 ------  -----------  ----------
-40      EXCH         01  000000
-41      MOVE AB->AA  01  000001
+40      MOVE AB->AA  01  000000
+41      MOVE AC->AA  01  000001
 42      MOVE SL->AA  01  000010
 43      MOVE SH->AA  01  000011
 44      MOVE ML->AA  01  000100
 45      MOVE MH->AA  01  000101
 46      MOVE JL->AA  01  000110
 47      MOVE JH->AA  01  000111
-49      MOVE AA->AB  01  001001
+48      MOVE AA->AB  01  001000
+49      MOVE AA->AC  01  001001
 4A      MOVE AA->SL  01  001010
 4B      MOVE AA->SH  01  001011
 4C      MOVE AA->ML  01  001100
@@ -112,23 +97,21 @@ Opcode  Mnemonic     01  000000
 56      NAND         01  010110
 57      NORR         01  010111
 58      NOTT         01  011000
-59      NEGG         01  011001
-5A      SHRL         01  011010
-5B      SHLL         01  011011
-5C      SHRA         01  011100
-5D      SRLC         01  011101
-5E      SLLC         01  011110
+59      NEGA         01  011001
+5A      XNOR         01  011010
+5B      SHRL         01  011011
+5C      SHLL         01  011100
+5D      SHRA         01  011101
+5E      SRLC         01  011110
+5F      SLLC         01  011111
 60      INCA         01  100000
 61      DECA         01  100001
 62      INCB         01  100010
-63      DECB         01  100011
+63      INCC         01  100011
 64      INCM         01  100100
 68      LDA0         01  101000
-69      LDA1         01  101001
-6B      LDAF         01  101011
-6C      LDB0         01  101100
-6D      LDB1         01  101101
-6F      LDBF         01  101111
+69      LDB0         01  101001
+6A      LDC0         01  101010
 7F      HALT         01  111111
 
 Immediate Mode
@@ -154,3 +137,4 @@ Fx      LJHH #d   1 111 dddd
 | 18-Oct-2025 | Optimizing the instruction set, better addressing mode grouping |
 | 25-Oct-2025 | Scale back `PUSH`, `POPP`; add `EXCH` |
 | 06-Nov-2025 | Rearranged Bit Addressing opcodes so that NOOP can have opcode $00 |
+| 06-Dec-2025 | Instruction/opcode changes, see 06-Dec-2025 blog entry |

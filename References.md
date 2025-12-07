@@ -21,7 +21,8 @@
 ## Online
 
 - [Gigatron][1] TTL Microcomputer
-- Ben Eater's "Building an 8-bit Breadboard Computer" [playlist][2]
+- [Notes][6] by Dieter Mueller on using multiplexers as ROMs and Logic Units
+- [Playlist][2] for Ben Eater's "Building an 8-bit Breadboard Computer"
 - [Download page][3] and [DOI link][4] for Carpinelli book listed above (released under CC-BY-NC-SA 4.0 license)
 - [Emulator][5] for the CPU
 
@@ -30,6 +31,7 @@
 [3]: https://digitalcommons.njit.edu/oat/1/
 [4]: https://doi.org/10.60826/kr55-0k56
 [5]: https://github.com/Andy4495/emulator-8-bit
+[6]: http://6502.org/users/dieter/a1/a1_4.htm
 
 ## History
 
